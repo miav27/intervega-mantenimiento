@@ -13,7 +13,7 @@ import pe.intervega.mantenimiento.service.KilometrajeService;
 import pe.intervega.mantenimiento.service.VehiculoService;
 import pe.intervega.mantenimiento.service.AlertaService;
 
-// Controlador del RF02: muestra y registra el kilometraje (solo recibe y delega al servicio)
+// S:solo recibe y responde
 @Controller
 public class KilometrajeController {
 
@@ -30,7 +30,8 @@ public class KilometrajeController {
 
     // Muestra la pantalla con los registros recientes del taller del usuario
     @GetMapping("/kilometraje")
-    public String mostrar(@ModelAttribute(value = "usuario", binding = false) Usuario usuario, Model model) {
+    public String mostrar(Authentication auth, Model model) {
+        Usuario usuario = usuarioService.obtenerPorUsername(auth.getName());
         // idTaller null (Administrador General) = ve todos los talleres
         model.addAttribute("vehiculos", vehiculoService.listarPorTaller(usuario.getIdTaller()));
         model.addAttribute("registros", kilometrajeService.listarRecientes(usuario.getIdTaller()));
