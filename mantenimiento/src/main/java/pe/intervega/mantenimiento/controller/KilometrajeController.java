@@ -30,8 +30,7 @@ public class KilometrajeController {
 
     // Muestra la pantalla con los registros recientes del taller del usuario
     @GetMapping("/kilometraje")
-    public String mostrar(Authentication auth, Model model) {
-        Usuario usuario = usuarioService.obtenerPorUsername(auth.getName());
+    public String mostrar(@ModelAttribute(value = "usuario", binding = false) Usuario usuario, Model model) {
         // idTaller null (Administrador General) = ve todos los talleres
         model.addAttribute("vehiculos", vehiculoService.listarPorTaller(usuario.getIdTaller()));
         model.addAttribute("registros", kilometrajeService.listarRecientes(usuario.getIdTaller()));
