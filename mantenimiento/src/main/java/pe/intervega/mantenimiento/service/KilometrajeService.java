@@ -21,14 +21,16 @@ public class KilometrajeService {
     private final VehiculoDAO vehiculoDAO;
     private final KilometrajeValidador validador;
     private final AlertaService alertaService;
+    private final AuditoriaService auditoria;
 
     // Depende de interfaces, no de implementaciones (inversión de dependencias)
     public KilometrajeService(KilometrajeDAO kilometrajeDAO, VehiculoDAO vehiculoDAO,
-                              KilometrajeValidador validador, AlertaService alertaService) {
+                              KilometrajeValidador validador, AlertaService alertaService, AuditoriaService auditoria) {
         this.kilometrajeDAO = kilometrajeDAO;
         this.vehiculoDAO = vehiculoDAO;
         this.validador = validador;
         this.alertaService = alertaService;
+        this.auditoria = auditoria;
     }
     
 
@@ -39,7 +41,7 @@ public class KilometrajeService {
                           Integer idUsuario, Integer idTallerUsuario) {
         String placaNormalizada = validador.normalizarPlaca(placa);
 
-        Vehiculo vehiculo = vehiculoDAO.buscarPorPlaca(placaNormalizada)
+        Vehiculo vehiculo = vehiculoDAO.buscarParaRegistro(placaNormalizada)
             .orElseThrow(() -> new IllegalArgumentException(
                 "No existe un vehículo con la placa " + placaNormalizada));
 
@@ -50,6 +52,9 @@ public class KilometrajeService {
         }
 
         validador.validar(placaNormalizada, kilometraje, vehiculo.getKilometrajeActual());
+        if (observacion != null && observacion.length() > 255) {
+            throw new IllegalArgumentException("La observación admite hasta 255 caracteres.");
+        }
 
         RegistroKilometraje registro = new RegistroKilometraje();
         registro.setIdVehiculo(vehiculo.getId());
@@ -61,7 +66,8 @@ public class KilometrajeService {
         kilometrajeDAO.guardar(registro);
         kilometrajeDAO.actualizarKilometrajeVehiculo(vehiculo.getId(), kilometraje);
         // RF03: con el kilometraje ya actualizado, se revisa si toca algún mantenimiento
-        alertaService.evaluar(vehiculo.getId(), kilometraje);  
+        alertaService.evaluar(vehiculo.getId(), kilometraje);
+        auditoria.registrar(idUsuario, "REGISTRAR_KILOMETRAJE", "registro_kilometraje");
         log.info("Kilometraje registrado: placa {} con {} km", placaNormalizada, kilometraje);
     }
 

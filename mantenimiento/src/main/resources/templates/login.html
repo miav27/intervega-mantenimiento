@@ -26,7 +26,7 @@
 
             <div class="hero-contenido">
                 <span class="hero-badge">
-                    <i class="bi bi-shield-check"></i> OPERACIÓN SEGURA · 3 TALLERES CONECTADOS
+                    <i class="bi bi-shield-check"></i> PORTAL DE MANTENIMIENTO
                 </span>
                 <h1 class="hero-titulo">Mantenimiento bajo control.<br>Flota siempre en ruta.</h1>
                 <p class="hero-texto">
@@ -42,7 +42,7 @@
 
             <div class="hero-pie">
                 <span><span class="punto-estado"></span> Sistema operativo</span>
-                <span>Versión 2.4.0</span>
+
             </div>
         </aside>
 
@@ -50,7 +50,7 @@
         <main class="login-panel">
             <div class="panel-superior">
                 <span class="badge-portal"><i class="bi bi-building"></i> Portal interno</span>
-                <a href="#" class="link-ayuda">¿Necesitas ayuda?</a>
+                <button type="button" class="link-ayuda" data-ayuda>¿Necesitas ayuda?</button>
             </div>
 
             <div class="panel-centro">
@@ -91,9 +91,9 @@
 
                         <div class="fila-opciones">
                             <label class="check">
-                                <input type="checkbox" name="remember-me"> Recordar usuario
+                                <input type="checkbox" id="recordarUsuario"> Recordar usuario
                             </label>
-                            <a href="#" class="link-ayuda">¿Olvidaste tu contraseña?</a>
+                            <button type="button" class="link-ayuda" data-ayuda>¿Olvidaste tu contraseña?</button>
                         </div>
 
                         <button type="submit" class="btn-ingresar">
@@ -114,16 +114,12 @@
         </main>
     </div>
 
-    <script>
-        // Mostrar / ocultar contraseña
-        document.getElementById('btnVerClave').addEventListener('click', function () {
-            var campo = document.getElementById('password');
-            var icono = document.getElementById('iconoOjo');
-            var oculto = campo.type === 'password';
-            campo.type = oculto ? 'text' : 'password';
-            icono.className = oculto ? 'bi bi-eye-slash' : 'bi bi-eye';
-        });
-    </script>
+    <dialog id="ayuda" class="tarjeta-login" aria-labelledby="titulo-ayuda">
+        <h2 id="titulo-ayuda">Ayuda de acceso</h2>
+        <p>Si necesitas una cuenta o recuperar tu contraseña, comunícate con la Administración General de InterVega.</p>
+        <form method="dialog"><button class="btn-ingresar">Cerrar</button></form>
+    </dialog>
+    <script defer th:src="@{/js/login.js}"></script>
 </body>
 </html>
 

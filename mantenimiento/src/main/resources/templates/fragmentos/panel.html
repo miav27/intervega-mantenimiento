@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(titulo, activa, contenido)">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:text="|${titulo} · InterVega|">InterVega</title>
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+        <script defer th:src="@{/js/panel.js}"></script>
+    </head>
+    <body class="app-page">
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div class="side-marca">
+                    <span class="hero-logo">IV</span>
+                    <div>
+                        <strong>InterVega SAC</strong>
+                        <div class="side-marca-sub">Mantenimiento vehicular</div>
+                    </div>
+                </div>
+                <div class="side-sede">
+                    <small>Ámbito de gestión</small>
+                    <strong th:text="${usuario.idTaller == null ? 'Todos los talleres' : 'Mi taller'}"></strong>
+                </div>
+                <nav aria-label="Navegación principal">
+                    <ul class="side-menu">
+                        <li>
+                            <a th:href="@{/inicio}" th:classappend="${activa == 'inicio'} ? 'activo'">Inicio</a>
+                        </li>
+                        <li>
+                            <a th:href="@{/vehiculos}" th:classappend="${activa == 'vehiculos'} ? 'activo'">Vehículos</a>
+                        </li>
+                        <li>
+                            <a th:href="@{/kilometraje}" th:classappend="${activa == 'kilometraje'} ? 'activo'">Registrar kilometraje</a>
+                        </li>
+                        <li th:if="${usuario.idTaller != null}">
+                            <a th:href="@{/mantenimientos}" th:classappend="${activa == 'mantenimiento'} ? 'activo'">Registrar mantenimiento</a>
+                        </li>
+                        <li>
+                            <a th:href="@{/historial}" th:classappend="${activa == 'historial'} ? 'activo'">Historial</a>
+                        </li>
+                        <li th:if="${usuario.rol == 'ADMIN_GENERAL'}">
+                            <a th:href="@{/reportes}" th:classappend="${activa == 'reportes'} ? 'activo'">Reportes de gasto</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="side-pie">
+                    <div class="side-usuario">
+                        <div class="side-usuario-datos">
+                            <strong th:text="${usuario.nombres}"></strong>
+                            <small th:text="${usuario.idTaller == null ? 'Administrador general' : 'Jefe de taller'}"></small>
+                        </div>
+                        <form th:action="@{/logout}" method="post">
+                            <button class="side-salir">Salir</button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+            <div class="app-main">
+                <header class="app-topbar">
+                    <div class="migas">
+                        <span th:text="${usuario.idTaller == null ? 'Administración general' : 'Gestión de taller'}"></span>
+                        <span class="sep">/</span>
+                        <strong th:text="${titulo}"></strong>
+                    </div>
+                    <time th:text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></time>
+                </header>
+                <main th:replace="${contenido}"></main>
+            </div>
+        </div>
+    </body>
+</html>

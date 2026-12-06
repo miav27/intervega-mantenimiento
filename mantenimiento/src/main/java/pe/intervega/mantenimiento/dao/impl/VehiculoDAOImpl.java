@@ -50,10 +50,22 @@ public class VehiculoDAOImpl implements VehiculoDAO {
         return jdbc.query(BASE_SQL + "ORDER BY v.placa", MAPPER);
     }
 
+    @Override
+    public List<Vehiculo> listarPorTaller(int taller) {
+        return jdbc.query(BASE_SQL + "WHERE v.id_taller = ? ORDER BY v.placa", MAPPER, taller);
+    }
+
     // Busca un vehículo por placa; el ? evita la inyección SQL
     @Override
     public Optional<Vehiculo> buscarPorPlaca(String placa) {
         return jdbc.query(BASE_SQL + "WHERE v.placa = ?", MAPPER, placa)
                    .stream().findFirst();
+    }
+
+    @Override
+    public Optional<Vehiculo> buscarParaRegistro(String placa) {
+        // Serializa lecturas del odómetro y cambios de alertas para el mismo vehículo.
+        return jdbc.query(BASE_SQL + "WHERE v.placa = ? FOR UPDATE OF v", MAPPER, placa)
+                .stream().findFirst();
     }
 }

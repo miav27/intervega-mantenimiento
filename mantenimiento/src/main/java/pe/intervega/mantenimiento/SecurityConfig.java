@@ -21,12 +21,13 @@ public class SecurityConfig {
                 // El login es público 
                 // El diseño pueden cargarse sin iniciar sesión 
                 .requestMatchers("/login", "/css/**", "/js/**", "/img/**").permitAll()
+                .requestMatchers("/reportes", "/reportes/**").hasRole("ADMIN_GENERAL")
                 // Todo lo demás exige haber iniciado sesión
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
                 .loginPage("/login")                       // Usa nuestra pantalla de login
-                .defaultSuccessUrl("/kilometraje", true)   // Destino tras entrar
+                .defaultSuccessUrl("/inicio", true)   // Destino tras entrar
                 .permitAll()
             )
             .logout(logout -> logout.logoutSuccessUrl("/login?logout"));

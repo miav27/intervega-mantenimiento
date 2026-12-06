@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{fragmentos/panel :: pagina('Historial', 'historial', ~{::main})}">
+    <head>
+        <title>Historial · InterVega</title>
+    </head>
+    <body>
+        <main class="app-contenido">
+            <header class="cab-pagina">
+                <div>
+                    <h1>Historial de mantenimiento</h1>
+                    <p>Servicios, costos y responsables por vehículo.</p>
+                </div>
+                <span class="badge-total" th:text="|${#lists.size(registros)} servicios|"></span>
+            </header>
+            <p role="status" class="aviso correcto" th:if="${exito}" th:text="${exito}"></p>
+            <form class="filtros" th:action="@{/historial}" method="get">
+                <label class="filtro buscar">Placa
+                    <input name="placa" type="search" th:value="${placa}" placeholder="Ej. ABC-123">
+                </label>
+                <button class="accion">Buscar</button>
+                <a th:if="${placa != null}" class="link-detalle" th:href="@{/historial}">Ver todos</a>
+            </form>
+            <section class="tabla-card">
+                <div class="tabla-scroll">
+                    <table class="tabla-app">
+                        <caption th:text="${placa == null ? 'Servicios registrados' : 'Servicios de ' + placa}"></caption>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Taller</th>
+                                <th>Placa</th>
+                                <th>Servicio</th>
+                                <th>Kilometraje</th>
+                                <th>Descripción</th>
+                                <th>Costo</th>
+                                <th>Responsable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${registros}">
+                                <td th:text="${#temporals.format(r.fecha,'dd/MM/yyyy')}"></td>
+                                <td th:text="${r.taller}"></td>
+                                <td class="fuerte" th:text="${r.placa}"></td>
+                                <td th:text="${r.tipo}"></td>
+                                <td th:text="|${r.kilometraje} km|"></td>
+                                <td>
+                                    <span th:text="${r.descripcion}"></span>
+                                    <details th:if="${!#lists.isEmpty(r.detalles)}">
+                                        <summary>Ver desglose</summary>
+                                        <ul><li th:each="item : ${r.detalles}"
+                                                th:text="|${item.concepto} · ${item.cantidad} × S/ ${item.costoUnitario} = S/ ${item.subtotal()}|"></li></ul>
+                                    </details>
+                                </td>
+                                <td th:text="|S/ ${#numbers.formatDecimal(r.costo,1,2)}|"></td>
+                                <td th:text="${r.responsable}"></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(registros)}">
+                                <td colspan="8">No se encontraron servicios para esta consulta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <footer class="tabla-pie">
+                    <strong th:text="|Gasto acumulado: S/ ${#numbers.formatDecimal(costoTotal,1,2)}|"></strong>
+                </footer>
+            </section>
+        </main>
+    </body>
+</html>

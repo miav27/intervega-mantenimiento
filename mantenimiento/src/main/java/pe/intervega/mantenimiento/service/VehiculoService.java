@@ -23,6 +23,11 @@ public class VehiculoService {
     }
 
     @Transactional(readOnly = true)
+    public List<Vehiculo> listarPorTaller(Integer taller) {
+        return taller == null ? listarTodos() : vehiculoDAO.listarPorTaller(taller);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<Vehiculo> buscarPorPlaca(String placa) {
         return vehiculoDAO.buscarPorPlaca(placa);
     }

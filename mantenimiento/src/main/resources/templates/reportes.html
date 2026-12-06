@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/panel :: pagina('Reportes de gasto', 'reportes', ~{::main})}">
+<head><title>Reportes de gasto · InterVega</title></head>
+<body>
+<main class="app-contenido">
+    <header class="cab-pagina">
+        <div><h1>Reportes de gasto</h1><p>Costos acumulados de mantenimiento y reparación.</p></div>
+        <a class="accion" th:href="@{/reportes/excel}">Descargar Excel</a>
+    </header>
+    <section class="indicadores" aria-label="Total de la flota">
+        <article><small>Gasto total</small><strong th:text="|S/ ${#numbers.formatDecimal(reporte.total(),1,2)}|"></strong></article>
+    </section>
+    <section th:replace="~{reportes :: tabla('Gasto por vehículo','Placa',${reporte.porVehiculo})}"></section>
+    <section th:replace="~{reportes :: tabla('Gasto por taller','Taller',${reporte.porTaller})}"></section>
+</main>
+<section class="tabla-card bloque-alertas" th:fragment="tabla(titulo, columna, filas)">
+    <div class="tabla-scroll">
+        <table class="tabla-app">
+            <caption th:text="${titulo}"></caption>
+            <thead><tr><th th:text="${columna}"></th><th>Servicios</th><th>Gasto acumulado</th></tr></thead>
+            <tbody>
+                <tr th:each="fila : ${filas}">
+                    <td th:text="${fila.nombre}"></td><td th:text="${fila.servicios}"></td>
+                    <td th:text="|S/ ${#numbers.formatDecimal(fila.gasto,1,2)}|"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(filas)}"><td colspan="3">No hay registros.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

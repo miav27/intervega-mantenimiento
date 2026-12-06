@@ -1,0 +1,11 @@
+<section xmlns:th="http://www.thymeleaf.org" th:fragment="pendientes" class="tarjeta bloque-alertas">
+    <h2>Alertas de mantenimiento</h2>
+    <p th:if="${#lists.isEmpty(alertas)}">No hay alertas pendientes.</p>
+    <ul class="lista-alertas">
+        <li th:each="a : ${alertas}">
+            <strong th:text="${a.placa}"></strong>
+            <span th:text="${a.tipoNombre}"></span>
+            <small th:text="|Programado a los ${a.kmProgramado} km|"></small>
+        </li>
+    </ul>
+</section>

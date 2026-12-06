@@ -1,6 +1,7 @@
 package pe.intervega.mantenimiento.service;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,18 @@ public class AlertaService {
 
     private final AlertaDAO alertaDAO;
 
+    @Value("${intervega.mantenimiento.aviso-previo-km:1000}")
+    private int margenAvisoKm;
+
+    public List<AlertaDAO.Proximo> listarProximos(Integer taller) {
+        return alertaDAO.proximos(taller, margenAvisoKm);
+    }
+
+    public void actualizarTrasServicio(int vehiculo, int tipo, int kmActual) {
+        alertaDAO.descartarDesfasadas(vehiculo, tipo);
+        evaluar(vehiculo, kmActual);
+    }
+
     // Depende de la interfaz, no de la implementación
     public AlertaService(AlertaDAO alertaDAO) {
         this.alertaDAO = alertaDAO;
@@ -25,14 +38,14 @@ public class AlertaService {
     public void evaluar(int idVehiculo, int kilometrajeActual) {
         for (TipoMantenimiento tipo : alertaDAO.listarTiposPreventivos()) {
             int ultimo = alertaDAO.ultimoKilometrajeMantenimiento(idVehiculo, tipo.getId());
-            int proximo = ultimo + tipo.getIntervaloKm();
+            long proximo = (long) ultimo + tipo.getIntervaloKm();
 
             // Se crea solo si alcanzó el km y no hay ya una alerta pendiente igual
             if (kilometrajeActual >= proximo && !alertaDAO.existeAlertaPendiente(idVehiculo, tipo.getId())) {
                 AlertaMantenimiento alerta = new AlertaMantenimiento();
                 alerta.setIdVehiculo(idVehiculo);
                 alerta.setIdTipo(tipo.getId());
-                alerta.setKmProgramado(proximo);
+                alerta.setKmProgramado(Math.toIntExact(proximo));
                 alertaDAO.crear(alerta);
                 log.info("Alerta generada: vehículo {} - {} (programado a los {} km)",
                          idVehiculo, tipo.getNombre(), proximo);

@@ -11,6 +11,14 @@
     --color-texto-suave: #5b7380;
     --color-borde: #dbe3e8;
 }
+.costos-servicio { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--color-borde); border-radius: 8px; }
+.costos-servicio legend { font-weight: 600; }
+.costos-servicio strong { display: inline-block; margin: .75rem; }
+.item-costo { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: .75rem; align-items: end; margin-bottom: .8rem; }
+.item-costo label { font-size: .85rem; font-weight: 600; }
+.item-costo input { width: 100%; margin-top: .35rem; padding: .6rem; border: 1px solid var(--color-borde); border-radius: 8px; }
+.costos-servicio button { padding: .55rem; border: 1px solid var(--color-borde); border-radius: 8px; background: white; cursor: pointer; }
+@media (max-width: 600px) { .item-costo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 body {
     background-color: var(--color-fondo);
@@ -58,11 +66,9 @@ body {
     justify-content: space-between;
     padding: 3rem 4rem;
     color: #fff;
-    /* Si agregas la foto en static/img/taller.jpg se ve debajo del degradado.
-       Si no existe, solo se muestra el degradado verde azulado. */
     background:
-        linear-gradient(160deg, rgba(23, 74, 91, 0.93), rgba(20, 60, 72, 0.88)),
-        url('/img/taller.jpg') center / cover no-repeat,
+        linear-gradient(160deg, rgba(23, 74, 91, 0.78), rgba(20, 60, 72, 0.83)),
+        url('../img/taller.jpg') center / cover no-repeat,
         #174a5b;
 }
 
@@ -184,6 +190,7 @@ body {
 }
 
 .link-ayuda {
+    border: 0; padding: 0; background: none; font-family: inherit; cursor: pointer;
     color: var(--color-primario);
     font-size: 0.85rem;
     font-weight: 500;
@@ -704,6 +711,7 @@ body {
 .pill-operativo { background: #eaf7f1; color: #138a4f; }
 .pill-ruta      { background: #e9edf9; color: #2b4fb0; }
 .pill-taller    { background: #fdeeee; color: #d03535; }
+.pill-proximo   { background: #fff1cf; color: #81590e; }
 .pill-baja      { background: #eef1f4; color: #5b7380; }
 
 .tabla-pie {
@@ -748,65 +756,60 @@ body {
     .app-contenido { padding: 1.2rem 1rem 2rem; }
     .cab-pagina { flex-direction: column; }
 }
-.encabezado-tabla {
-    background-color: var(--color-primario);
-    color: white;
-}
-.alerta-mantenimiento {
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-left: 5px solid #e6a700;
-    border-radius: 10px;
-    background: #fff8e1;
-    color: #7a5b00;
-    font-weight: 500;
-}
-.alerta-mantenimiento{
-    padding: 1rem;
-    border-left: 5px solid #e6a700;
-    border-radius: 12px;
-    background: #fff8e1;
-    color: #7a5b00;
-}
-.estado-verde {
-    background: #e8f8f0;
-    color: #138a4f;
-    border-left: 5px solid #138a4f;
-}
 
-.estado-amarillo {
-    background: #fff8e1;
-    color: #b58105;
-    border-left: 5px solid #e6a700;
+/* Tarjetas, formularios y mensajes de las vistas internas */
+.app-contenido { width: 100%; max-width: 1550px; margin-inline: auto; }
+.app-contenido h2, .tabla-app caption { font-size: 1.1rem; font-weight: 650; }
+.app-topbar time, .ficha footer span { color: var(--color-texto-suave); font-size: .875rem; }
+.indicadores, .resumen-talleres { display: grid; gap: 1rem; margin-bottom: 1.6rem; }
+.indicadores { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+.resumen-talleres { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.indicadores article, .tarjeta {
+    padding: 1.25rem;
+    background: white;
+    border: 1px solid var(--color-borde);
+    border-radius: 14px;
 }
-
-.estado-rojo {
-    background: #fdecec;
-    color: #c62828;
-    border-left: 5px solid #c62828;
+.indicadores small { color: var(--color-texto-suave); }
+.indicadores strong { display: block; margin-top: .45rem; font-size: 1.65rem; }
+.tarjeta h2, .tarjeta h3 { margin: 0 0 1rem; }
+.tarjeta dl { display: grid; grid-template-columns: 1fr auto; gap: .6rem; font-size: .88rem; }
+.tarjeta dd { margin: 0; text-align: right; font-weight: 650; }
+.accion {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .7rem 1rem; border: 0; border-radius: 8px;
+    background: var(--color-primario); color: white;
+    font: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; cursor: pointer;
 }
-
-.alerta-panel {
-    padding: 1rem;
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    font-weight: 500;
+.accion:hover { background: var(--color-primario-hover); }
+.ficha { max-width: 850px; margin: 0 auto 1.5rem; }
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.campos label { display: grid; gap: .4rem; font-weight: 600; font-size: .85rem; }
+.campos .ancho { grid-column: 1 / -1; }
+.campos input, .campos select, .campos textarea {
+    width: 100%; min-width: 0; padding: .7rem .8rem; border: 1px solid var(--color-borde);
+    border-radius: 8px; font: inherit; background: white; color: var(--color-texto);
 }
-.semaforo {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-}
-
-.semaforo-rojo {
-    background: #dc3545;
-}
-
-.semaforo-verde {
-    background: #198754;
-}
-
-.semaforo-amarillo {
-    background: #ffc107;
+.campos input:read-only { background: #f6f8fa; }
+.ficha footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+.aviso { padding: 1rem; border-radius: 8px; }
+.correcto { background: #e4f5ed; color: #176945; }
+.error { background: #feebea; color: #92382f; }
+.bloque-alertas { margin-bottom: 1.25rem; }
+.bloque-alertas .lista-alertas li { background: #fff0ef; border-left: 3px solid #b94340; }
+.lista-alertas { list-style: none; padding: 0; margin: 0; }
+.lista-alertas li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; margin-top: .6rem; padding: .7rem; border-radius: 6px; background: #fff4df; }
+.lista-alertas small { margin-left: auto; }
+.tabla-app caption { text-align: left; padding: 1rem; color: var(--color-texto); }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+    .campos { grid-template-columns: 1fr; }
+    .app-topbar time { display: none; }
+    .app-topbar, .side-menu { font-size: .85rem; }
+    .sidebar { min-width: 0; }
+    .side-marca { margin-bottom: .6rem; }
+    .side-menu { flex-wrap: wrap; gap: .2rem; }
+    .side-menu a { padding: .45rem .65rem; font-size: .82rem; }
+    .side-pie { margin-top: .5rem; }
+    .side-usuario { padding-top: .55rem; }
 }

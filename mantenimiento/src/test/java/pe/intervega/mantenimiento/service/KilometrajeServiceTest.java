@@ -35,12 +35,15 @@ class KilometrajeServiceTest {
     @Mock
     private AlertaService alertaService;
 
+    @Mock
+    private AuditoriaService auditoria;
+
     private KilometrajeService servicio;
 
     @BeforeEach
     void preparar() {
         // El validador es lógica pura, se usa el real
-                servicio = new KilometrajeService(kilometrajeDAO, vehiculoDAO, new KilometrajeValidador(), alertaService);
+        servicio = new KilometrajeService(kilometrajeDAO, vehiculoDAO, new KilometrajeValidador(), alertaService, auditoria);
     }
 
     // Vehículo de prueba: id 1, placa ABC-123, 45200 km, del taller 10
@@ -58,7 +61,7 @@ class KilometrajeServiceTest {
 
     @Test
     void datosValidos_guardaRegistroYActualizaVehiculo() {
-        when(vehiculoDAO.buscarPorPlaca("ABC-123")).thenReturn(Optional.of(crearVehiculo()));
+        when(vehiculoDAO.buscarParaRegistro("ABC-123")).thenReturn(Optional.of(crearVehiculo()));
 
         // La placa llega con espacios y en minúsculas: el servicio la normaliza
         servicio.registrar(" abc-123 ", 46000, "ingreso", 1, null);
@@ -74,7 +77,7 @@ class KilometrajeServiceTest {
 
     @Test
     void placaInexistente_lanzaExcepcionYNoGuarda() {
-        when(vehiculoDAO.buscarPorPlaca("ZZZ-999")).thenReturn(Optional.empty());
+        when(vehiculoDAO.buscarParaRegistro("ZZZ-999")).thenReturn(Optional.empty());
 
         assertThrows(IllegalArgumentException.class,
             () -> servicio.registrar("ZZZ-999", 50000, null, 1, null));
@@ -83,7 +86,7 @@ class KilometrajeServiceTest {
 
     @Test
     void jefeDeOtroTaller_lanzaAccesoDenegado() {
-        when(vehiculoDAO.buscarPorPlaca("ABC-123")).thenReturn(Optional.of(crearVehiculo()));
+        when(vehiculoDAO.buscarParaRegistro("ABC-123")).thenReturn(Optional.of(crearVehiculo()));
 
         // El usuario pertenece al taller 99, el vehículo es del taller 10
         assertThrows(AccessDeniedException.class,
@@ -93,7 +96,7 @@ class KilometrajeServiceTest {
 
     @Test
     void kilometrajeMenorAlActual_lanzaExcepcionYNoGuarda() {
-        when(vehiculoDAO.buscarPorPlaca("ABC-123")).thenReturn(Optional.of(crearVehiculo()));
+        when(vehiculoDAO.buscarParaRegistro("ABC-123")).thenReturn(Optional.of(crearVehiculo()));
 
         assertThrows(IllegalArgumentException.class,
             () -> servicio.registrar("ABC-123", 40000, null, 1, null));

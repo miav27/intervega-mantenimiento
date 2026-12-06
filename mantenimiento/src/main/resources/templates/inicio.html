@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{fragmentos/panel :: pagina('Inicio', 'inicio', ~{::main})}">
+    <head>
+        <title>Inicio · InterVega</title>
+    </head>
+    <body>
+        <main class="app-contenido">
+            <header class="cab-pagina">
+                <div>
+                    <h1 th:text="|Bienvenido, ${usuario.nombres}|"></h1>
+                    <p th:text="${usuario.idTaller == null ? 'Resumen consolidado de la flota' : 'Resumen operativo de su taller'}"></p>
+                </div>
+                <a class="accion" th:href="@{/kilometraje}">Registrar kilometraje</a>
+            </header>
+            <section class="indicadores" aria-label="Indicadores">
+                <article>
+                    <small>Vehículos registrados</small>
+                    <strong th:text="${vehiculos}"></strong>
+                </article>
+                <article>
+                    <small>Alertas pendientes</small>
+                    <strong th:text="${pendientes}"></strong>
+                </article>
+                <article>
+                    <small>Mantenimientos realizados</small>
+                    <strong th:text="${servicios}"></strong>
+                </article>
+                <article>
+                    <small>Costo de mantenimiento</small>
+                    <strong th:text="|S/ ${#numbers.formatDecimal(gasto,1,2)}|"></strong>
+                </article>
+            </section>
+            <h2>Resumen por taller</h2>
+            <section class="resumen-talleres">
+                <article class="tarjeta" th:each="t : ${talleres}">
+                    <h3 th:text="${t.taller}"></h3>
+                    <dl>
+                        <dt>Vehículos</dt>
+                        <dd th:text="${t.vehiculos}"></dd>
+                        <dt>Activos</dt><dd th:text="${t.activos}"></dd>
+                        <dt>En taller</dt><dd th:text="${t.enTaller}"></dd>
+                        <dt>De baja</dt><dd th:text="${t.bajas}"></dd>
+                        <dt>Alertas pendientes</dt>
+                        <dd th:text="${t.pendientes}"></dd>
+                        <dt>Servicios realizados</dt>
+                        <dd th:text="${t.servicios}"></dd>
+                        <dt>Gasto acumulado</dt>
+                        <dd th:text="|S/ ${#numbers.formatDecimal(t.costo,1,2)}|"></dd>
+                    </dl>
+                </article>
+            </section>
+            <section th:replace="~{fragmentos/alertas :: pendientes}"></section>
+            <section class="tarjeta">
+                <h2>Vehículos próximos a mantenimiento</h2>
+                <p th:if="${#lists.isEmpty(proximos)}">No hay servicios próximos dentro del margen de aviso.</p>
+                <ul class="lista-alertas">
+                    <li th:each="p : ${proximos}">
+                        <strong th:text="${p.placa}"></strong>
+                        <span th:text="${p.servicio}"></span>
+                        <small th:text="|Faltan ${p.restante} km|"></small>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>
