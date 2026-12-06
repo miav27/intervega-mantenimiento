@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>pe.intervega</groupId>
-	<artifactId>mantenimiento </artifactId>
+	<artifactId>mantenimiento</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>
